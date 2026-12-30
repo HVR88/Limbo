@@ -1,9 +1,12 @@
-#   Limbo 1.9.1011.9026
+#   Limbo 1.9.1230.9027
 # Description: Deploy compose file with managed assets sync
 #
 # THIS FILE IS REGULARLY OVERWRITTEN: It can't be modified nor manually maintained - leave it alone
 
 name: ${COMPOSE_PROJECT_NAME:-limbo}
+
+# For installers that support it: if this file changes during `up`, run `up` once more.
+x-rerun: if-changed
 
 x-assets-depends: &assets_depends
   assets:
@@ -90,7 +93,7 @@ x-env-lists:
     - "LIMBO_POSTGRES_MIGRATION_MODE=${LIMBO_POSTGRES_MIGRATION_MODE:-0}"
 x-labels:
   managed_version: &managed_version_labels
-    com.limbo.publish.version: "1.9.1011.9026"
+    com.limbo.publish.version: "1.9.1230.9027"
 volumes:
   pgdata:
     driver: local
@@ -125,7 +128,7 @@ services:
       net.unraid.docker.shell: "/bin/sh"
     pull_policy: always
     environment:
-      - LIMBO_ASSETS_DEPLOY_VERSION=1.9.1011.9026
+      - LIMBO_ASSETS_DEPLOY_VERSION=1.9.1230.9027
       - LIMBO_PGHOME=/var/lib/postgresql
     volumes:
       - ./:/out
@@ -293,6 +296,7 @@ services:
         max-file: "10"
     ulimits:
       nofile: 65536
+      core: 0
     restart: unless-stopped
     environment:
       - *default_env_tz
@@ -512,7 +516,7 @@ services:
       POSTGRES_CACHE_HOST: *default_mb_db_host
       LIMBO_MBDB_PORT: *default_limbo_mbdb_port
       LIMBO_ADMIN_BASE_URL: "http://musicbrainz:${LIMBO_ADMIN_PORT}"
-      LIMBO_DEPLOY_VERSION: "1.9.1011.9026"
+      LIMBO_DEPLOY_VERSION: "1.9.1230.9027"
       LIMBO_VERSION_FILE: "/limbo/VERSION"
       LIMBO_DB_UPGRADE_IMAGE: *image_db_upgrade
       LIMBO_POSTGRES_DEPLOY_MOUNT: "/limbo/deploy"
